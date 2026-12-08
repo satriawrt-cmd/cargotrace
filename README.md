@@ -7,8 +7,19 @@
 [![Tests](https://img.shields.io/badge/Tests-29%20Passed%20(161%20Assertions)-success?style=for-the-badge&logo=checkmarx&logoColor=white)](docs/test-evidence/README.md)
 
 > **Web Programming 2 — Final Project (UAS Portfolio)**  
-> **Author:** Software Engineering Portfolio Candidate  
-> **Domain:** Global Maritime & Multimodal Logistics Visibility, Exception SLA Management & Multi-Currency Billing
+> **Domain:** Global Maritime & Multimodal Logistics Visibility, Exception SLA Management & Multi-Currency Billing  
+> **Live Application:** [http://cargotrace-satria.infinityfreeapp.com](http://cargotrace-satria.infinityfreeapp.com)  
+> **Public Live Tracker:** [http://cargotrace-satria.infinityfreeapp.com/track](http://cargotrace-satria.infinityfreeapp.com/track)
+
+---
+
+## 🌐 Live Deployment
+
+CargoTrace is deployed and accessible 24/7 at:
+
+- **Web Console & Login:** [http://cargotrace-satria.infinityfreeapp.com](http://cargotrace-satria.infinityfreeapp.com)
+- **Public Live Tracker (No Authentication Required):** [http://cargotrace-satria.infinityfreeapp.com/track](http://cargotrace-satria.infinityfreeapp.com/track)
+- **GitHub Repository:** [https://github.com/satriawrt-cmd/cargotrace](https://github.com/satriawrt-cmd/cargotrace)
 
 ---
 
@@ -26,6 +37,7 @@ All engineering documentation, database design diagrams, API contracts, test ver
 | **Known Limitations** | [`docs/limitations.md`](docs/limitations.md) | Architectural trade-offs, hosting constraints, and future work roadmap |
 | **Attribution** | [`docs/attribution.md`](docs/attribution.md) | External libraries, CDN packages, fonts, map tiles, and Open-Meteo API credits |
 | **UI Screenshots** | [`docs/screenshots/`](docs/screenshots/) | Captured screenshots of Login, Live Tracker, Dashboard, Shipments, Map & Audit Logs |
+| **Installation Manual** | [`docs/INSTALLATION.txt`](docs/INSTALLATION.txt) | Step-by-step local installation and troubleshooting guide |
 | **Env Template** | [`.env.example`](.env.example) | Environment configuration template for SQLite / MySQL setup |
 
 ---
@@ -57,7 +69,7 @@ CargoTrace comes pre-seeded with genuine deep-water container ports and intermod
 - **Africa:** Port Said / Suez Canal (`EGPSD`), Cape Town (`ZACPT`), Durban (`ZADUR`).
 - **Oceania:** Sydney (`AUSYD`), Melbourne (`AUMEL`), Auckland (`NZAKL`).
 
-### 2. Multi-Currency Financial Engine (`Mata Uang Dunia`)
+### 2. Global Multi-Currency Financial Engine
 - Each consignment records an immutable base currency, freight shipping cost, declared cargo value, and insurance premium.
 - Built-in **Currency Service** maintains live exchange rates relative to USD.
 - **Navbar Currency Switcher:** Seamlessly switch between global currencies (USD, EUR, IDR, GBP, JPY, SGD, AUD, AED, etc.) at any time. All financial dashboards, shipment manifests, and lists instantly re-calculate and format in the active currency.
@@ -284,7 +296,17 @@ erDiagram
 
 ## ⚡ Demo Credentials & Evaluation Accounts
 
-The pre-seeded accounts and roles can be used to log in at `/login`:
+### A. Live Hosted Environment ([http://cargotrace-satria.infinityfreeapp.com/login](http://cargotrace-satria.infinityfreeapp.com/login))
+
+| Role | Email | Password | Primary Permissions |
+| :--- | :--- | :--- | :--- |
+| **Administrator** | `wira@cargo.com` | `password` | Full system access, user management, audit logs, carriers, locations, currency exchange rates |
+| **Logistics Operator** | `gina@operator.com` | `password` | Register shipments, update milestones, add tracking coordinates, raise & resolve exceptions |
+| **Customer (Account 1)** | `farel@usser.com` | `password` | View owned shipments (Singapore/Rotterdam/Sydney/Jakarta), timeline, alerts |
+| **Customer (Account 2)** | `getsa@usser.com` | `password` | View owned shipments (Jakarta/Los Angeles, Santos/Hamburg) |
+| **Customer (Account 3)** | `tama@usser.com` | `password` | Customer portal account for end-to-end consignment booking & tracking |
+
+### B. Local Development / Fresh Seeder (`php artisan migrate:fresh --seed`)
 
 | Role | Email | Password | Primary Permissions |
 | :--- | :--- | :--- | :--- |
@@ -314,7 +336,7 @@ The pre-seeded accounts and roles can be used to log in at `/login`:
 
 1. **Clone the Repository:**
    ```bash
-   git clone https://github.com/your-username/cargotrace.git
+   git clone https://github.com/satriawrt-cmd/cargotrace.git
    cd cargotrace
    ```
 
@@ -502,4 +524,4 @@ Full licensing & attribution table: [`docs/attribution.md`](docs/attribution.md)
 
 ## 📝 License & Academic Integrity
 
-This software is developed strictly for academic evaluation in the **Web Programming 2 (Pemrograman Web 2) — Final Examination (UAS)**. All external libraries and resources have been appropriately attributed in compliance with institutional guidelines.
+This software is developed strictly for academic evaluation in the **Web Programming 2 — Final Examination (UAS)**. All external libraries and resources have been appropriately attributed in compliance with institutional guidelines.
