@@ -1,0 +1,199 @@
+================================================================================
+MANUAL INSTALASI PROJECT CARGOTRACE (LARAVEL 12)
+Global Shipment Visibility & Tracking Platform
+================================================================================
+
+Dokumen ini berisi panduan langkah demi langkah untuk menginstal, mengonfigurasi,
+dan menjalankan source code project CargoTrace di komputer lokal (Windows/XAMPP).
+
+--------------------------------------------------------------------------------
+1. PRASYARAT SISTEM (SYSTEM REQUIREMENTS)
+--------------------------------------------------------------------------------
+Pastikan perangkat lunak berikut sudah terpasang di komputer Anda:
+- PHP          : versi 8.2 atau 8.3+ (misalnya melalui XAMPP)
+                 Ekstensi PHP wajib aktif: pdo, pdo_sqlite, pdo_mysql,
+                 mbstring, openssl, curl, fileinfo, zip
+- Composer     : versi 2.x ke atas (https://getcomposer.org)
+- Git          : untuk clone repository (https://git-scm.com)
+- Database     : SQLite (bawaan, tanpa konfigurasi server) ATAU MySQL / MariaDB
+- Node.js/NPM  : (Opsional) tidak wajib untuk menjalankan tampilan web karena
+                 Tailwind CSS, Chart.js, Leaflet.js, dan FontAwesome sudah
+                 termuat melalui CDN di layouts/app.blade.php
+
+Cek versi di Terminal / PowerShell:
+  php -v
+  composer -V
+  git --version
+
+--------------------------------------------------------------------------------
+2. LANGKAH INSTALASI DARI AWAL (CLONE REPOSITORY)
+--------------------------------------------------------------------------------
+
+LANGKAH 1 — Clone Source Code dari GitHub
+Buka Terminal / PowerShell di folder kerja Anda, lalu jalankan:
+
+  git clone https://github.com/satriawrt-cmd/cargotrace.git
+  cd cargotrace
+
+(Atau jika Anda sudah memiliki folder/ZIP project-nya, ekstrak lalu buka
+terminal di dalam folder project tersebut).
+
+
+LANGKAH 2 — Install Dependency PHP (Laravel & Packages)
+Jalankan perintah berikut untuk mengunduh folder vendor/:
+
+  composer install
+
+Catatan:
+- Jangan gunakan flag --no-dev di lokal agar PHPUnit dan Laravel Pail tetap
+  tersedia untuk menjalankan automated test (php artisan test).
+
+
+LANGKAH 3 — Salin File Environment (.env) dan Generate App Key
+Salin template .env.example menjadi .env:
+
+  copy .env.example .env          (Windows CMD / PowerShell)
+  cp .env.example .env            (Linux / macOS / Git Bash)
+
+Lalu buat encryption key Laravel:
+
+  php artisan key:generate
+
+
+LANGKAH 4 — Konfigurasi Database (Pilih Salah Satu Opsi)
+
+--- OPSI A: Menggunakan SQLite (Direkomendasikan — Paling Cepat & Praktis) ---
+1. Buka file .env, pastikan baris database menggunakan sqlite:
+
+     DB_CONNECTION=sqlite
+
+   (Pastikan baris DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME, DB_PASSWORD
+    diberi tanda komentar # di depannya).
+
+2. Pastikan file database/database.sqlite sudah tersedia:
+
+     php -r "file_exists('database/database.sqlite') || touch('database/database.sqlite');"
+
+
+--- OPSI B: Menggunakan MySQL / MariaDB (XAMPP) ---
+1. Buka XAMPP Control Panel, klik "Start" pada modul Apache dan MySQL.
+2. Buka http://localhost/phpmyadmin di browser.
+3. Buat database baru bernama:
+
+     cargotrace
+
+   (Collation: utf8mb4_unicode_ci)
+
+4. Buka file .env, beri tanda # pada DB_CONNECTION=sqlite, lalu aktifkan blok
+   MySQL menjadi seperti berikut:
+
+     # DB_CONNECTION=sqlite
+     DB_CONNECTION=mysql
+     DB_HOST=127.0.0.1
+     DB_PORT=3306
+     DB_DATABASE=cargotrace
+     DB_USERNAME=root
+     DB_PASSWORD=
+
+
+LANGKAH 5 — Jalankan Migrasi Tabel & Seeder Data Awal
+Jalankan perintah berikut untuk membuat seluruh tabel (users, currencies,
+carriers, locations, shipments, shipment_items, tracking_events,
+shipment_exceptions, notifications, audit_logs, dll.) sekaligus mengisi data
+demo awal:
+
+  php artisan migrate:fresh --seed
+
+
+LANGKAH 6 — (Opsional) Bersihkan Cache Konfigurasi
+Jika Anda baru mengubah .env, jalankan:
+
+  php artisan optimize:clear
+
+
+LANGKAH 7 — Jalankan Server Aplikasi Lokal
+Jalankan server pengembangan Laravel:
+
+  php artisan serve
+
+Secara default aplikasi akan berjalan di:
+  http://127.0.0.1:8000  (atau http://localhost:8000)
+
+--------------------------------------------------------------------------------
+3. VERIFIKASI & MENJALANKAN AUTOMATED TEST
+--------------------------------------------------------------------------------
+Project ini dilengkapi 29 automated test cases (161 assertions) menggunakan
+database in-memory SQLite (:memory:) sesuai konfigurasi di phpunit.xml.
+
+Untuk memverifikasi seluruh fitur berjalan baik, jalankan:
+
+  php artisan test
+
+Hasil yang diharapkan:
+  Tests:    29 passed (161 assertions)
+
+--------------------------------------------------------------------------------
+4. AKUN DEMO UNTUK LOGIN (HASIL SEEDER)
+--------------------------------------------------------------------------------
+Setelah menjalankan "php artisan migrate:fresh --seed", Anda dapat login
+di halaman http://127.0.0.1:8000/login menggunakan akun berikut:
+
+1. Administrator
+   Email    : admin@cargotrace.test
+   Password : password
+   Akses    : Penuh (Dashboard, Shipments, Users, Carriers, Ports, Currencies,
+              Audit Logs)
+
+2. Logistics Operator
+   Email    : operator@cargotrace.test
+   Password : password
+   Akses    : Kelola pengiriman, update status lifecycle, tambah tracking
+              checkpoint, buat & selesaikan exception SLA
+
+3. Customer (Asia-Pacific)
+   Email    : customer@globaltrade.test
+   Password : password
+   Akses    : Hanya melihat shipment miliknya sendiri, timeline, peta rute,
+              dan notifikasi
+
+4. Customer (Americas)
+   Email    : customer2@pacificbrands.test
+   Password : password
+   Akses    : Hanya melihat shipment miliknya sendiri
+
+Atau buka Public Live Tracker (tanpa perlu login):
+  http://127.0.0.1:8000/track
+Contoh nomor resi bawaan seeder:
+  CT-2026-EU4091 | CT-2026-OC8821 | CT-2026-NA3341 | CT-2026-SA1029
+
+--------------------------------------------------------------------------------
+5. TROUBLESHOOTING (SOLUSI ERROR UMUM)
+--------------------------------------------------------------------------------
+1. Error: Class "Laravel\Pail\PailServiceProvider" not found saat test
+   Penyebab : Autoloader Composer pernah di-build dengan --no-dev.
+   Solusi   : Jalankan perintah:
+                composer dump-autoload
+
+2. Error: The bootstrap/cache directory must be present and writable
+   Penyebab : Folder bootstrap/cache atau storage belum ada / terkunci izinnya.
+   Solusi   : Buat folder bootstrap/cache jika belum ada, lalu pastikan
+              folder storage/ dan bootstrap/cache/ memiliki izin tulis (writable).
+
+3. Error: SQLSTATE[HY000] [2002] No connection could be made (saat pakai MySQL)
+   Penyebab : Service MySQL di XAMPP belum dijalankan.
+   Solusi   : Buka XAMPP Control Panel dan klik Start pada MySQL, atau gunakan
+              OPSI A (SQLite) di file .env.
+
+4. Error: 500 Server Error / No application encryption key has been specified
+   Penyebab : File .env belum dibuat atau APP_KEY masih kosong.
+   Solusi   : Pastikan file .env ada, lalu jalankan:
+                php artisan key:generate
+
+================================================================================
+Dokumentasi Tambahan:
+- README Utama      : README.md
+- ERD & Kamus Data  : docs/erd.png & docs/data-dictionary.md
+- Arsitektur Sistem : docs/architecture.png
+- Dokumentasi API   : docs/api/api-docs.md & docs/api/postman_collection.json
+- Bukti Pengujian   : docs/test-evidence/README.md
+================================================================================
