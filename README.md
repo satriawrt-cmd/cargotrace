@@ -1,5 +1,6 @@
 # CargoTrace — Global Shipment Visibility & Tracking Platform
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-CargoTrace_Online-0EA5E9?style=for-the-badge&logo=googlechrome&logoColor=white)](http://cargotrace-satria.infinityfreeapp.com)
 [![Laravel](https://img.shields.io/badge/Laravel-12.x-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)](https://laravel.com)
 [![PHP](https://img.shields.io/badge/PHP-8.2%20%7C%208.3-777BB4?style=for-the-badge&logo=php&logoColor=white)](https://php.net)
 [![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com)
