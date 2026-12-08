@@ -4,11 +4,29 @@
 [![PHP](https://img.shields.io/badge/PHP-8.2%20%7C%208.3-777BB4?style=for-the-badge&logo=php&logoColor=white)](https://php.net)
 [![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com)
 [![Leaflet](https://img.shields.io/badge/Leaflet.js-199900?style=for-the-badge&logo=leaflet&logoColor=white)](https://leafletjs.com)
-[![Tests](https://img.shields.io/badge/Tests-26%20Passed%20(134%20Assertions)-success?style=for-the-badge&logo=checkmarx&logoColor=white)](tests)
+[![Tests](https://img.shields.io/badge/Tests-29%20Passed%20(161%20Assertions)-success?style=for-the-badge&logo=checkmarx&logoColor=white)](docs/test-evidence/README.md)
 
 > **Web Programming 2 — Final Project (UAS Portfolio)**  
 > **Author:** Software Engineering Portfolio Candidate  
 > **Domain:** Global Maritime & Multimodal Logistics Visibility, Exception SLA Management & Multi-Currency Billing
+
+---
+
+## 📁 Documentation & Submission Artifacts
+
+All engineering documentation, database design diagrams, API contracts, test verification evidence, and UI screenshots are organized under [`docs/`](docs/):
+
+| Artifact | Path | Description |
+| :--- | :--- | :--- |
+| **Database ERD** | [`docs/erd.png`](docs/erd.png) | Visual Entity-Relationship Diagram across 10 domain tables |
+| **Data Dictionary** | [`docs/data-dictionary.md`](docs/data-dictionary.md) | Complete schema specification (columns, types, PK/FK, indexes, domain rules) |
+| **System Architecture** | [`docs/architecture.png`](docs/architecture.png) | Layered MVC, Validation, Policy, Service Layer & Integration diagram |
+| **API Docs & Postman** | [`docs/api/api-docs.md`](docs/api/api-docs.md) | Full REST API specification & [`postman_collection.json`](docs/api/postman_collection.json) |
+| **Test Evidence** | [`docs/test-evidence/`](docs/test-evidence/README.md) | Verified `php artisan test` output (`29 passed`, `161 assertions`) & screenshot |
+| **Known Limitations** | [`docs/limitations.md`](docs/limitations.md) | Architectural trade-offs, hosting constraints, and future work roadmap |
+| **Attribution** | [`docs/attribution.md`](docs/attribution.md) | External libraries, CDN packages, fonts, map tiles, and Open-Meteo API credits |
+| **UI Screenshots** | [`docs/screenshots/`](docs/screenshots/) | Captured screenshots of Login, Live Tracker, Dashboard, Shipments, Map & Audit Logs |
+| **Env Template** | [`.env.example`](.env.example) | Environment configuration template for SQLite / MySQL setup |
 
 ---
 
@@ -24,7 +42,7 @@ In modern international supply chains, cargo visibility is fragmented across dis
 - **SLA Incident & Exception Resolution Workflow** (`CUSTOMS_HOLD`, `WEATHER_DELAY`, `PORT_CONGESTION`, etc.).
 - **Interactive Global Map** featuring nautical trade routes, checkpoint pins, pulsing vessel locations, and external Open-Meteo weather telemetry.
 - **Sanctum-Powered REST API** accompanied by an importable Postman collection.
-- **Full Automated Test Suite** boasting **26 Feature/Unit Tests** and **134 Assertions**.
+- **Full Automated Test Suite** boasting **29 Feature/Unit Tests** and **161 Assertions** (see [`docs/test-evidence/`](docs/test-evidence/README.md)).
 
 ---
 
@@ -98,7 +116,7 @@ Status transitions are strictly validated at the backend service layer:
 
 ## 🏛 Software Architecture
 
-CargoTrace strictly adheres to clean architectural separation between HTTP requests and domain business logic:
+CargoTrace strictly adheres to clean architectural separation between HTTP requests and domain business logic (see [`docs/architecture.png`](docs/architecture.png)):
 
 ```
 [Browser / Mobile / REST API Client]
@@ -130,6 +148,8 @@ CargoTrace strictly adheres to clean architectural separation between HTTP reque
 ---
 
 ## 🗄 Database Design & Entity Relationship Diagram (ERD)
+
+Full diagram: [`docs/erd.png`](docs/erd.png) | Column-level reference: [`docs/data-dictionary.md`](docs/data-dictionary.md)
 
 ```mermaid
 erDiagram
@@ -352,7 +372,7 @@ Run the full automated test suite:
 php artisan test
 ```
 
-### Test Suite Summary:
+### Test Suite Summary (`docs/test-evidence/test-results.png`):
 ```text
    PASS  Tests\Unit\ExampleTest
   ✓ that true is true
@@ -367,6 +387,14 @@ php artisan test
    PASS  Tests\Feature\EtaDelayAndExceptionTest
   ✓ eta service correctly evaluates on time and delay severities
   ✓ can raise and resolve shipment exception
+
+   PASS  Tests\Feature\ExampleTest
+  ✓ the application returns a successful response
+
+   PASS  Tests\Feature\LanguageSwitchTest
+  ✓ can switch language to english and render english views
+  ✓ can switch language to indonesian and render indonesian views
+  ✓ get language switcher route
 
    PASS  Tests\Feature\MultiCurrencyAndWorldwideRoutesTest
   ✓ currency service converts between world currencies
@@ -386,17 +414,25 @@ php artisan test
   ✓ terminal state delivered cannot transition back
   ✓ customer can only view own shipment
 
-  Tests:    21 passed (110 assertions)
+   PASS  Tests\Feature\UserManagementAndRoleAccessTest
+  ✓ admin can manage users crud
+  ✓ operator and customer cannot access user management
+  ✓ non admin cannot manage carriers or locations
+  ✓ customer can only view own shipment details and not mutate
+  ✓ live tracker has dedicated page within same application
+
+  Tests:    29 passed (161 assertions)
+  Duration: 23.07s
 ```
 
 ---
 
 ## 🔌 REST API Documentation & Contract
 
-All API endpoints follow RESTful design, standard HTTP status codes (`200 OK`, `201 Created`, `401 Unauthorized`, `403 Forbidden`, `404 Not Found`, `422 Unprocessable Content`), and return uniform JSON responses.
+All API endpoints follow RESTful design, standard HTTP status codes (`200 OK`, `201 Created`, `401 Unauthorized`, `403 Forbidden`, `404 Not Found`, `422 Unprocessable Content`), and return uniform JSON responses. See [`docs/api/api-docs.md`](docs/api/api-docs.md) for complete payload examples.
 
 ### Postman Collection
-Import [`postman_collection.json`](postman_collection.json) directly into Postman to execute authenticated API workflows.
+Import [`docs/api/postman_collection.json`](docs/api/postman_collection.json) (or [`postman_collection.json`](postman_collection.json)) directly into Postman to execute authenticated API workflows.
 
 ### Endpoint Overview
 
@@ -451,6 +487,8 @@ This project is fully parameterized to support university assignment variations:
 ---
 
 ## 📚 External Libraries & Attribution
+
+Full licensing & attribution table: [`docs/attribution.md`](docs/attribution.md) | Known limitations & future work: [`docs/limitations.md`](docs/limitations.md)
 
 - **Framework:** [Laravel 12.x](https://laravel.com) (Taylor Otwell and Laravel contributors)
 - **Map Rendering:** [Leaflet.js](https://leafletjs.com) & [OpenStreetMap](https://www.openstreetmap.org) with CARTO Voyager tiles

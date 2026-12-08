@@ -1,0 +1,51 @@
+PS C:\Users\MyBook Hype AMD\UAS-WEB> php artisan test
+
+   PASS  Tests\Unit\ExampleTest
+  ✓ that true is true                                                                                            0.03s  
+
+   PASS  Tests\Feature\AuthenticationTest
+  ✓ user can login with valid credentials                                                                        0.77s  
+  ✓ user cannot login with invalid credentials                                                                   0.32s  
+  ✓ unauthenticated user cannot access dashboard                                                                 0.11s  
+  ✓ customer cannot access admin audit logs                                                                      0.15s  
+  ✓ api login returns sanctum token                                                                              0.12s  
+
+   PASS  Tests\Feature\EtaDelayAndExceptionTest
+  ✓ eta service correctly evaluates on time and delay severities                                                 0.12s  
+  ✓ can raise and resolve shipment exception                                                                     2.47s  
+
+   PASS  Tests\Feature\ExampleTest
+  ✓ the application returns a successful response                                                                0.13s  
+
+   PASS  Tests\Feature\LanguageSwitchTest
+  ✓ can switch language to english and render english views                                                      0.20s  
+  ✓ can switch language to indonesian and render indonesian views                                                0.19s  
+  ✓ get language switcher route                                                                                  0.10s  
+
+   PASS  Tests\Feature\MultiCurrencyAndWorldwideRoutesTest
+  ✓ currency service converts between world currencies                                                           0.12s  
+  ✓ can switch session currency                                                                                  0.11s  
+  ✓ api currency convert endpoint                                                                                0.12s  
+  ✓ worldwide routes span all continents                                                                         0.10s  
+
+   PASS  Tests\Feature\RestApiTest
+  ✓ api shipments index requires authentication                                                                  0.12s  
+  ✓ authenticated user can list shipments via api                                                                0.12s  
+  ✓ operator can add tracking event via api                                                                      1.83s  
+  ✓ api public carriers and locations                                                                            0.12s  
+
+   PASS  Tests\Feature\ShipmentLifecycleTest
+  ✓ operator can create shipment                                                                                 1.52s  
+  ✓ status transitions follow defined business rules                                                             0.11s  
+  ✓ terminal state delivered cannot transition back                                                              0.10s  
+  ✓ customer can only view own shipment                                                                          0.11s  
+
+   PASS  Tests\Feature\UserManagementAndRoleAccessTest
+  ✓ admin can manage users crud                                                                                  0.13s  
+  ✓ operator and customer cannot access user management                                                          0.12s  
+  ✓ non admin cannot manage carriers or locations                                                                0.13s  
+  ✓ customer can only view own shipment details and not mutate                                                   0.13s  
+  ✓ live tracker has dedicated page within same application                                                      0.13s  
+
+  Tests:    29 passed (161 assertions)
+  Duration: 23.07s

@@ -11,8 +11,8 @@ return new class extends Migration
         Schema::create('audit_logs', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->nullable()->constrained('users')->nullOnDelete();
-            $table->string('action'); // CREATE_SHIPMENT, UPDATE_STATUS, ADD_TRACKING, RAISE_EXCEPTION, RESOLVE_EXCEPTION, UPDATE_CURRENCY, etc.
-            $table->string('entity_type'); // Shipment, TrackingEvent, ShipmentException, Carrier, Location, Currency
+            $table->string('action', 100); // CREATE_SHIPMENT, UPDATE_STATUS, ADD_TRACKING, RAISE_EXCEPTION, RESOLVE_EXCEPTION, UPDATE_CURRENCY, etc.
+            $table->string('entity_type', 100); // Shipment, TrackingEvent, ShipmentException, Carrier, Location, Currency
             $table->unsignedBigInteger('entity_id')->nullable();
             $table->json('old_values')->nullable();
             $table->json('new_values')->nullable();

@@ -25,10 +25,10 @@ return new class extends Migration
             $table->dateTime('estimated_arrival');
             $table->dateTime('actual_arrival')->nullable();
 
-            $table->string('current_status')->default('CREATED'); // CREATED, BOOKED, PICKED_UP, IN_TRANSIT, DELIVERED, CANCELLED
-            $table->string('delay_status')->default('ON_TIME'); // ON_TIME, DELAYED
+            $table->string('current_status', 50)->default('CREATED'); // CREATED, BOOKED, PICKED_UP, IN_TRANSIT, DELIVERED, CANCELLED
+            $table->string('delay_status', 50)->default('ON_TIME'); // ON_TIME, DELAYED
             $table->integer('delay_hours')->default(0);
-            $table->string('delay_severity')->default('NONE'); // NONE, LOW, MEDIUM, HIGH
+            $table->string('delay_severity', 50)->default('NONE'); // NONE, LOW, MEDIUM, HIGH
             $table->text('delay_reason')->nullable();
 
             $table->string('current_location_name')->nullable();
