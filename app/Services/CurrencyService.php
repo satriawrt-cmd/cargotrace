@@ -19,11 +19,27 @@ class CurrencyService
     }
 
     /**
-     * Get currency by 3-letter ISO code.
+     * Get currency by 3-letter ISO code (memoized per HTTP request to avoid N+1 queries).
      */
     public function getCurrency(string $code): ?Currency
     {
-        return Currency::where('code', strtoupper($code))->first();
+        $upperCode = strtoupper($code);
+        $req = app()->bound('request') ? request() : null;
+
+        if ($req && $req->attributes->has('_currency_map')) {
+            $map = $req->attributes->get('_currency_map');
+            if ($map->has($upperCode)) {
+                return $map->get($upperCode);
+            }
+        } elseif ($req) {
+            $map = Currency::all()->keyBy(fn ($c) => strtoupper($c->code));
+            $req->attributes->set('_currency_map', $map);
+            if ($map->has($upperCode)) {
+                return $map->get($upperCode);
+            }
+        }
+
+        return Currency::where('code', $upperCode)->first();
     }
 
     /**
@@ -92,6 +108,10 @@ class CurrencyService
 
         $currency->update(['exchange_rate_to_usd' => $rate]);
         Cache::forget('active_currencies');
+        if (app()->bound('request')) {
+            request()->attributes->remove('_currency_map');
+            request()->attributes->remove('_active_currencies');
+        }
         return true;
     }
 }

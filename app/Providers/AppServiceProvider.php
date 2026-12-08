@@ -35,15 +35,26 @@ class AppServiceProvider extends ServiceProvider
 
         Gate::policy(Shipment::class, ShipmentPolicy::class);
 
-        // Share currency & notification data across views
+        // Share currency & notification data across views (memoized per request)
         View::composer('*', function ($view) {
+            $req = request();
             $currencyService = app(CurrencyService::class);
             $selectedCurrency = session('selected_currency', 'USD');
-            $activeCurrencies = $currencyService->getActiveCurrencies();
+
+            if (!$req->attributes->has('_active_currencies')) {
+                $req->attributes->set('_active_currencies', $currencyService->getActiveCurrencies());
+            }
+            $activeCurrencies = $req->attributes->get('_active_currencies');
 
             $unreadCount = 0;
             if (Auth::check()) {
-                $unreadCount = Auth::user()->notifications()->whereNull('read_at')->count();
+                if (!$req->attributes->has('_unread_notifications_count')) {
+                    $req->attributes->set(
+                        '_unread_notifications_count',
+                        Auth::user()->notifications()->whereNull('read_at')->count()
+                    );
+                }
+                $unreadCount = $req->attributes->get('_unread_notifications_count');
             }
 
             $currentLocale = session('locale', config('app.locale', 'id'));
